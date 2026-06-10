@@ -1,0 +1,108 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Contact & Location</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Get in Touch</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Contact Info Card -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ templeInfo?.name }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <div class="contact-item">
+        <ion-icon name="location"></ion-icon>
+        <div class="contact-text">
+          <strong>Address</strong>
+          <p>{{ templeInfo?.address }}</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <ion-icon name="call"></ion-icon>
+        <div class="contact-text">
+          <strong>Phone</strong>
+          <p>{{ templeInfo?.phone }}</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <ion-icon name="mail"></ion-icon>
+        <div class="contact-text">
+          <strong>Email</strong>
+          <p>{{ templeInfo?.email }}</p>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Quick Actions -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Quick Actions</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid>
+        <ion-row>
+          <ion-col>
+            <ion-button (click)="callTemple()" expand="block" color="success">
+              <ion-icon name="call" slot="start"></ion-icon>
+              Call
+            </ion-button>
+          </ion-col>
+          <ion-col>
+            <ion-button (click)="sendEmail()" expand="block" color="warning">
+              <ion-icon name="mail" slot="start"></ion-icon>
+              Email
+            </ion-button>
+          </ion-col>
+          <ion-col>
+            <ion-button (click)="openMap()" expand="block" color="primary">
+              <ion-icon name="map" slot="start"></ion-icon>
+              Map
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Social Media -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Follow Us</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item button (click)="openFacebook()">
+          <ion-icon name="logo-facebook" slot="start"></ion-icon>
+          <ion-label>Facebook</ion-label>
+          <ion-icon name="open" slot="end"></ion-icon>
+        </ion-item>
+        <ion-item button (click)="openYoutube()">
+          <ion-icon name="logo-youtube" slot="start"></ion-icon>
+          <ion-label>YouTube</ion-label>
+          <ion-icon name="open" slot="end"></ion-icon>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Tax Info -->
+  <ion-card>
+    <ion-card-content class="text-center">
+      <p><strong>Tax-Exempt Organization</strong></p>
+      <p>{{ templeInfo?.taxId }}</p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

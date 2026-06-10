@@ -1,0 +1,11 @@
+.submit-btn {
+  margin-top: 20px;
+}
+
+ion-text[color="danger"] {
+  padding: 5px 0 10px 16px;
+}
+
+form {
+  padding: 10px 0;
+}

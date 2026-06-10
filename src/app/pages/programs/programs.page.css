@@ -1,0 +1,17 @@
+.program-desc {
+  color: #666;
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+
+.schedule {
+  margin-top: 8px;
+  color: #2196F3;
+  font-size: 0.85em;
+}
+
+.fee {
+  margin-top: 4px;
+  color: #4CAF50;
+  font-size: 0.85em;
+}

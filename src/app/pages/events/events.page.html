@@ -1,0 +1,45 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Events & Calendar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Events</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-list *ngIf="events.length > 0">
+    <ion-item *ngFor="let event of events">
+      <ion-icon name="calendar" slot="start"></ion-icon>
+      <ion-label>
+        <h2>{{ event.title }}</h2>
+        <p>{{ event.date | date: 'short' }} at {{ event.time }}</p>
+        <p class="event-desc">{{ event.description }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-card *ngIf="events.length === 0">
+    <ion-card-content>
+      <p>No events scheduled</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Check Full Calendar</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button expand="block" href="https://hinduculturalcenter.org/hcc-calendar/" target="_blank">
+        <ion-icon name="calendar" slot="start"></ion-icon>
+        Visit HCC Calendar
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

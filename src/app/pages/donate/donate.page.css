@@ -1,0 +1,7 @@
+.donate-btn {
+  margin-top: 15px;
+}
+
+ion-button[fill="outline"] {
+  font-weight: 600;
+}

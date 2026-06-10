@@ -1,0 +1,47 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Programs</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Our Programs</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Category Filter -->
+  <ion-card>
+    <ion-card-content>
+      <ion-segment [(ngModel)]="selectedCategory" (ionChange)="filterByCategory(selectedCategory)">
+        <ion-segment-button value="">
+          <ion-label>All</ion-label>
+        </ion-segment-button>
+        <ion-segment-button *ngFor="let category of categories" [value]="category">
+          <ion-label>{{ category }}</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Programs List -->
+  <ion-list>
+    <ion-item *ngFor="let program of programs">
+      <ion-label>
+        <h2>{{ program.name }}</h2>
+        <p>{{ program.category }}</p>
+        <p class="program-desc">{{ program.description }}</p>
+        <p *ngIf="program.schedule" class="schedule">
+          <ion-icon name="time" size="small"></ion-icon> {{ program.schedule }}
+        </p>
+        <p *ngIf="program.fee" class="fee">
+          <ion-icon name="pricetag" size="small"></ion-icon> {{ program.fee }}
+        </p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
